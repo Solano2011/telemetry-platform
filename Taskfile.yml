@@ -17,7 +17,7 @@ tasks:
       - go vet ./...
 
   lint:
-    desc: golangci-lint (install: https://golangci-lint.run/welcome/install/)
+    desc: 'golangci-lint (install: https://golangci-lint.run/welcome/install/)'
     cmds:
       - golangci-lint run
 
