@@ -1,0 +1,24 @@
+# binaries
+bin/
+*.exe
+*.exe~
+
+# local env & secrets
+.env
+
+# local-only docs (personal data + project legend, see ADR-005)
+docs/RESUME.md
+
+# task cache
+.task/
+
+# zcode workspace metadata
+.zcode/
+
+# IDE
+.idea/
+.vscode/
+
+# logs & tmp
+*.log
+tmp/
