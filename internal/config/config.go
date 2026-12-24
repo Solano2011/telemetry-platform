@@ -17,6 +17,8 @@ const (
 	FaultHang  = "hang"
 )
 
+const maxDeviceCount = 250
+
 type Config struct {
 	ListenAddr      string        `env:"EMU_LISTEN_ADDR" envDefault:":5020"`
 	DeviceCount     int           `env:"EMU_DEVICE_COUNT" envDefault:"100"`
@@ -49,6 +51,10 @@ func validate(cfg Config) error {
 
 	if cfg.ShutdownTimeout <= 0 {
 		return fmt.Errorf("SHUTDOWN_TIMEOUT must be positive, got %s", cfg.ShutdownTimeout)
+	}
+
+	if cfg.DeviceCount > maxDeviceCount {
+		return fmt.Errorf("EMU_DEVICE_COUNT must not exceed %d (Modbus unit id is one byte)", maxDeviceCount)
 	}
 
 	switch cfg.FaultProfile {
